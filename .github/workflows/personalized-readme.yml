@@ -1,0 +1,33 @@
+
+name: Personalized README Generator
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - README.md
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate README
+        run: node readme-generator/generate-readme.js
+
+      - name: Save updated README
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "scribble: update personalized README"
+          file_pattern: README.md
