@@ -1,0 +1,22 @@
+#!/bin/sh
+
+echo ""
+echo "Starting wHACKiest validation..."
+echo ""
+
+node commit-classifier/analyze.js
+
+if [ $? -ne 0 ]; then
+    echo "Commit stopped because analysis failed."
+    exit 1
+fi
+
+node commit-classifier/classify.js
+
+if [ $? -ne 0 ]; then
+    echo "Commit stopped because classification failed."
+    exit 1
+fi
+
+echo ""
+echo "wHACKiest validation completed!"

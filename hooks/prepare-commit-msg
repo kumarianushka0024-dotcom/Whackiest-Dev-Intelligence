@@ -1,0 +1,12 @@
+#!/bin/sh
+
+echo ""
+echo "Generating your personalized commit message..."
+echo ""
+
+node commit-classifier/prepare-message.js "$1"
+
+if [ $? -ne 0 ]; then
+    echo "Commit message generation failed."
+    exit 1
+fi
